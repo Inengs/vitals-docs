@@ -1,26 +1,103 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --background: #f8fafb;
+  --surface: #ffffff;
+  --surface-hover: #eef4f5;
+  --border: #d5dfe2;
+  --border-strong: #b8c8cd;
+  --text-primary: #101719;
+  --text-secondary: #39494e;
+  --text-muted: #53666d;
+  --accent: #087e88;
+  --accent-hover: #066a72;
+  --accent-foreground: #ffffff;
+  --code-bg: #eef3f4;
+  --code-fg: #18282c;
+  --focus-ring: #087e88;
+  --shadow: 0 12px 32px rgb(16 23 25 / 8%);
+  --hero-glow: radial-gradient(ellipse at top, rgb(8 126 136 / 12%), transparent 62%);
+  --hero-lines: linear-gradient(90deg, transparent 0%, rgb(8 126 136 / 9%) 25%, rgb(95 113 118 / 7%) 50%, transparent 75%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #090b0d;
+  --surface: #111518;
+  --surface-hover: #191f22;
+  --border: rgb(255 255 255 / 10%);
+  --border-strong: rgb(255 255 255 / 16%);
+  --text-primary: #ffffff;
+  --text-secondary: #c4c9ce;
+  --text-muted: #a1a8af;
+  --accent: #a4e5e9;
+  --accent-hover: #c5f4f5;
+  --accent-foreground: #101719;
+  --code-bg: #050607;
+  --code-fg: #e3f1f2;
+  --focus-ring: #a4e5e9;
+  --shadow: 0 25px 50px rgb(0 0 0 / 20%);
+  --hero-glow: radial-gradient(ellipse at top, rgb(111 213 222 / 11%), transparent 62%);
+  --hero-lines: linear-gradient(90deg, transparent 0%, rgb(40 53 59 / 55%) 25%, rgb(53 42 49 / 45%) 50%, transparent 75%);
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-code-bg: var(--code-bg);
+  --color-code-fg: var(--code-fg);
+  --color-focus-ring: var(--focus-ring);
+  --shadow-theme: var(--shadow);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--text-primary);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.docs-theme {
+  color: var(--text-secondary);
+  background: var(--background);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.docs-theme h1,
+.docs-theme h2,
+.docs-theme h3,
+.docs-theme strong { color: var(--text-primary); }
+
+.docs-theme a:not([aria-current="page"]) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-underline-offset: 3px;
+}
+.docs-theme a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+.docs-theme a:focus-visible,
+.docs-theme button:focus-visible,
+.docs-theme summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.docs-theme code:not(pre code) {
+  color: var(--code-fg) !important;
+  background: var(--code-bg) !important;
+  border: 1px solid var(--border-strong);
+  border-radius: .3rem;
+  padding: .1rem .35rem;
+}
+.docs-theme article > section,
+.docs-theme article > nav,
+.docs-theme article li.rounded-md { border-color: var(--border-strong); }
