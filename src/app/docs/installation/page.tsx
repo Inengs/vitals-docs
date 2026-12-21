@@ -1,79 +1,26 @@
 import Link from "next/link";
 import CodeBlock from "@/components/CodeBlock";
 
+const releases = "https://github.com/Inengs/vitals/releases";
+
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-24 border-t border-border pt-8">
-      <h2 className="text-2xl font-semibold tracking-tight text-text-primary">{title}</h2>
-      <div className="mt-4 space-y-4 leading-7 text-text-secondary">{children}</div>
-    </section>
-  );
+  return <section id={id} className="scroll-mt-24 border-t border-border pt-8"><h2 className="text-2xl font-semibold tracking-tight text-text-primary">{title}</h2><div className="mt-4 space-y-4 leading-7 text-text-secondary">{children}</div></section>;
 }
+function Warning({ children }: { children: React.ReactNode }) {
+  return <aside className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-4 text-text-secondary"><strong className="text-text-primary">Security note</strong><div className="mt-2">{children}</div></aside>;
+}
+function Code({ children }: { children: string }) { return <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">{children}</code>; }
 
 export default function InstallationPage() {
-  return (
-    <article className="w-full space-y-10 pb-12">
-      <header className="pb-2">
-        <p className="text-sm font-medium text-accent">Getting Started</p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight text-text-primary">Installation</h1>
-        <p className="mt-4 text-lg leading-8 text-text-secondary">
-          Install Vitals on macOS, Linux, or Windows with Go or a prebuilt release binary, then check that the CLI is ready to use.
-        </p>
-      </header>
-
-      <Section id="prerequisites" title="Prerequisites">
-        <p>Go is required only when installing from source with <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">go install</code>. Prebuilt binaries run without Go.</p>
-      </Section>
-
-      <Section id="go-install" title="Install using Go">
-        <p>Install the current documented release with Go:</p>
-        <CodeBlock language="bash">{"go install github.com/Inengs/vitals/cmd/vitals@v0.1.0"}</CodeBlock>
-        <p>This downloads the Vitals module and builds the <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">vitals</code> executable. Go places installed commands in its binary directory (usually <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">$GOPATH/bin</code>, or <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">$HOME/go/bin</code> by default). Make sure that directory is on your system <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">PATH</code>.</p>
-      </Section>
-
-      <Section id="prebuilt" title="Install using a prebuilt binary">
-        <p>Open the <a className="font-medium text-text-primary underline decoration-accent underline-offset-4 hover:decoration-accent" href="https://github.com/Inengs/vitals/releases">Vitals Releases</a> page and choose an asset for your operating system and CPU architecture:</p>
-        <ul className="grid gap-2 sm:grid-cols-2">
-          <li className="rounded-md border border-border-strong px-3 py-2"><strong>macOS · Intel</strong><span className="block text-sm text-text-muted">x86-64 / AMD64</span></li>
-          <li className="rounded-md border border-border-strong px-3 py-2"><strong>macOS · Apple Silicon</strong><span className="block text-sm text-text-muted">ARM64</span></li>
-          <li className="rounded-md border border-border-strong px-3 py-2"><strong>Linux</strong><span className="block text-sm text-text-muted">AMD64 or ARM64</span></li>
-          <li className="rounded-md border border-border-strong px-3 py-2"><strong>Windows</strong><span className="block text-sm text-text-muted">AMD64 or ARM64</span></li>
-        </ul>
-        <p>Download the matching archive from the release’s Assets list, extract it, and place the executable in a directory on your <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">PATH</code>. Asset names and archive formats are listed on each release; use those details rather than guessing from your platform.</p>
-      </Section>
-
-      <Section id="verify" title="Verify installation">
-        <p>List the check types available in Vitals:</p>
-        <CodeBlock language="bash">{"vitals list"}</CodeBlock>
-        <p>To run checks configured in the current project’s <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">vitals.yaml</code>, run:</p>
-        <CodeBlock language="bash">{"vitals check"}</CodeBlock>
-      </Section>
-
-      <Section id="update" title="Updating Vitals">
-        <p>To install the latest version with Go, run:</p>
-        <CodeBlock language="bash">{"go install github.com/Inengs/vitals/cmd/vitals@latest"}</CodeBlock>
-        <p>If you installed a binary, download the latest platform- and architecture-matched asset from <a className="font-medium text-text-primary underline decoration-accent underline-offset-4 hover:decoration-accent" href="https://github.com/Inengs/vitals/releases">GitHub Releases</a> and replace your existing executable.</p>
-      </Section>
-
-      <Section id="troubleshooting" title="Troubleshooting">
-        <ul className="space-y-3">
-          <li><strong className="text-text-primary">“vitals: command not found”</strong> — confirm the install directory is on <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">PATH</code>, then open a new terminal or refresh its shell configuration.</li>
-          <li><strong className="text-text-primary">Executable not found in PATH</strong> — locate the downloaded or Go-installed executable and add its containing directory to <code className="rounded bg-code-bg px-1.5 py-0.5 font-mono text-sm">PATH</code>.</li>
-          <li><strong className="text-text-primary">Permission denied on macOS or Linux</strong> — ensure the extracted executable has permission to run, then try again.</li>
-          <li><strong className="text-text-primary">Wrong architecture</strong> — download the asset matching both your OS and CPU architecture (for example, AMD64 versus ARM64) and replace the mismatched file.</li>
-        </ul>
-      </Section>
-
-      <nav aria-label="Next documentation" className="grid gap-3 border-t border-border-strong pt-6 sm:grid-cols-2">
-        <Link href="/docs/quick-start" className="rounded-lg border border-border-strong p-4 transition-colors hover:bg-surface-hover">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">Next</span>
-          <span className="mt-1 block font-semibold">Quick Start →</span>
-        </Link>
-        <Link href="/docs/configuration" className="rounded-lg border border-border-strong p-4 transition-colors hover:bg-surface-hover">
-          <span className="text-xs font-medium uppercase tracking-wide text-text-muted">Learn more</span>
-          <span className="mt-1 block font-semibold">Configuration File →</span>
-        </Link>
-      </nav>
-    </article>
-  );
+  return <article className="w-full space-y-10 pb-12">
+    <header><p className="text-sm font-medium text-accent">Getting Started</p><h1 className="mt-2 text-4xl font-bold tracking-tight text-text-primary">Installation</h1><p className="mt-4 text-lg leading-8 text-text-secondary">Install Vitals with Go or download a precompiled binary for macOS, Linux, or Windows.</p></header>
+    <Section id="methods" title="Choose an installation method"><p><strong className="text-text-primary">Using Go:</strong> requires Go to be installed and configured. Go installs the executable into its binary directory, which must be on your PATH.</p><CodeBlock>go install github.com/Inengs/vitals@latest</CodeBlock><p><strong className="text-text-primary">Precompiled binary:</strong> download a ready-to-run executable from the <a className="underline decoration-accent underline-offset-4" href={releases}>official GitHub Releases page</a>; Go is not required. Select the archive matching your operating system and CPU architecture. This is an alternative to installing with Go.</p></Section>
+    <Section id="downloads" title="Choose the correct download"><p>Release assets are named with the version, operating system, and architecture:</p><div className="overflow-x-auto"><table className="w-full min-w-[32rem] border-collapse text-left text-sm"><thead><tr className="border-b border-border-strong text-text-primary"><th className="py-2 pr-4">System</th><th className="py-2 pr-4">Architecture</th><th className="py-2">Archive pattern</th></tr></thead><tbody className="divide-y divide-border"><tr><td className="py-2 pr-4">macOS Intel</td><td className="py-2 pr-4">AMD64</td><td><Code>vitals_VERSION_darwin_amd64.tar.gz</Code></td></tr><tr><td className="py-2 pr-4">macOS Apple Silicon</td><td className="py-2 pr-4">ARM64</td><td><Code>vitals_VERSION_darwin_arm64.tar.gz</Code></td></tr><tr><td className="py-2 pr-4">Linux</td><td className="py-2 pr-4">AMD64 / ARM64</td><td><Code>vitals_VERSION_linux_ARCH.tar.gz</Code></td></tr><tr><td className="py-2 pr-4">Windows</td><td className="py-2 pr-4">AMD64 / ARM64</td><td><Code>vitals_VERSION_windows_ARCH.zip</Code></td></tr></tbody></table></div><p>Replace <Code>VERSION</Code> with the release version and <Code>ARCH</Code> with <Code>amd64</Code> or <Code>arm64</Code>. macOS/Linux archives contain <Code>vitals</Code>; Windows archives contain <Code>vitals.exe</Code>. On macOS or Linux, run <Code>uname -m</Code>: <Code>x86_64</Code> generally means AMD64, while <Code>aarch64</Code> means ARM64; macOS may report <Code>arm64</Code>. On Windows, open Settings → System → About and check System type (x64-based or ARM-based).</p><p>Releases publish <Code>checksums.txt</Code> in SHA-256 format. From the downloads directory, verify an archive before extracting it:</p><CodeBlock>{"grep 'vitals_VERSION_linux_amd64.tar.gz$' checksums.txt | sha256sum -c -"}</CodeBlock><p>On macOS use <Code>shasum -a 256 -c -</Code> instead of <Code>sha256sum -c -</Code>. Replace the sample filename with your exact downloaded asset. In PowerShell, compare the file hash with the matching line in <Code>checksums.txt</Code>:</p><CodeBlock language="powershell">{"$line = Select-String -Path .\\checksums.txt -Pattern 'vitals_VERSION_windows_amd64.zip$'\n$expected = ($line.Line -split '\\s+')[0]\n$actual = (Get-FileHash .\\vitals_VERSION_windows_amd64.zip -Algorithm SHA256).Hash.ToLower()\nif ($actual -eq $expected) { 'Checksum OK' } else { throw 'Checksum mismatch; do not install this archive.' }"}</CodeBlock></Section>
+    <Section id="macos" title="macOS"><p>Choose <Code>darwin_amd64</Code> for Intel or <Code>darwin_arm64</Code> for Apple Silicon. Download the matching <Code>.tar.gz</Code> and <Code>checksums.txt</Code> from <a className="underline decoration-accent underline-offset-4" href={releases}>GitHub Releases</a>. After verifying the checksum as described above:</p><CodeBlock>{"cd ~/Downloads\ntar -xzf vitals_VERSION_darwin_arm64.tar.gz\nfile vitals\nchmod +x vitals\nsudo install -m 755 vitals /usr/local/bin/vitals\nvitals help\nvitals list"}</CodeBlock><p>Use <Code>darwin_amd64</Code> in the archive name for Intel Macs. <Code>file vitals</Code> reports the executable type and architecture. <Code>sudo</Code> may ask for your macOS password because <Code>/usr/local/bin</Code> is a system-wide location.</p><Warning>Gatekeeper helps protect macOS users from downloaded software. Vitals’ currently distributed release binaries are not signed or notarized by Apple, so macOS may show an unidentified developer warning or an execution failure such as <Code>zsh: killed</Code>. That message alone does not establish the cause. Download only from the official Releases page, verify the release checksum, and confirm the architecture before proceeding. If you trust that verified download, remove quarantine from the installed executable and retry:</Warning><CodeBlock>{"sudo xattr -d com.apple.quarantine /usr/local/bin/vitals\nvitals help"}</CodeBlock><p><Code>xattr</Code> manages file attributes; <Code>-d</Code> deletes the named attribute, and the final path is the installed executable. This does not sign or notarize Vitals, or independently prove it is safe. Never use this workaround for an unknown or untrusted binary, and do not disable Gatekeeper globally.</p></Section>
+    <Section id="linux" title="Linux"><p>Run <Code>uname -m</Code>. Choose <Code>linux_amd64</Code> for <Code>x86_64</Code>, or <Code>linux_arm64</Code> for <Code>aarch64</Code> or <Code>arm64</Code>. Download the matching <Code>.tar.gz</Code> and <Code>checksums.txt</Code> from <a className="underline decoration-accent underline-offset-4" href={releases}>GitHub Releases</a>. Verify the archive, then extract and install it:</p><CodeBlock>{"cd ~/Downloads\ntar -xzf vitals_VERSION_linux_amd64.tar.gz\nchmod +x vitals\nsudo install -m 755 vitals /usr/local/bin/vitals\nvitals help\nvitals list"}</CodeBlock><p>Use the archive matching your architecture. <Code>/usr/local/bin</Code> is a common location for locally installed command-line tools; check that it is on PATH.</p></Section>
+    <Section id="windows" title="Windows"><p>Check Settings → System → About → System type. Choose the <Code>windows_amd64.zip</Code> archive for an x64-based processor or <Code>windows_arm64.zip</Code> for an ARM-based processor. Download it and <Code>checksums.txt</Code> from <a className="underline decoration-accent underline-offset-4" href={releases}>GitHub Releases</a> and verify its SHA-256 hash using the PowerShell example above.</p><p>In File Explorer, right-click the ZIP and choose <strong className="text-text-primary">Extract All</strong>. Open the extracted folder; it contains <Code>vitals.exe</Code>. In PowerShell, change to that folder and test it:</p><CodeBlock language="powershell">{".\\vitals.exe help\n.\\vitals.exe list"}</CodeBlock><p>To run <Code>vitals</Code> from any directory, move <Code>vitals.exe</Code> to a permanent folder, such as <Code>%LOCALAPPDATA%\Programs\Vitals</Code>. Search Windows for <strong className="text-text-primary">Edit environment variables for your account</strong>, edit the user <Code>Path</Code>, choose <strong className="text-text-primary">New</strong>, and add that folder. This adds an entry without overwriting existing PATH values. Open a new PowerShell window, then run:</p><CodeBlock language="powershell">{"vitals help\nvitals list"}</CodeBlock><p>If Windows security blocks the file, verify its source and checksum and follow your organization’s security guidance; do not bypass warnings for untrusted files.</p></Section>
+    <Section id="verify" title="Verify installation"><CodeBlock>{"vitals help\nvitals list"}</CodeBlock><p><Code>vitals help</Code> displays available commands and usage; <Code>vitals list</Code> displays supported check types. Run them outside the extraction folder to confirm the executable is available through PATH. In Windows PowerShell use the same commands after adding the folder to PATH.</p></Section>
+    <Section id="troubleshooting" title="Troubleshooting"><ul className="space-y-3"><li><strong className="text-text-primary">macOS: “zsh: killed” or unidentified developer</strong> — verify the official source and checksum, confirm architecture, then see the Gatekeeper instructions above. The message alone does not prove Gatekeeper is the cause.</li><li><strong className="text-text-primary">macOS/Linux: permission denied</strong> — run <Code>chmod +x vitals</Code> before installing. Check the architecture if execution still fails.</li><li><strong className="text-text-primary">macOS/Linux: command not found</strong> — confirm <Code>/usr/local/bin</Code> is on PATH; try <Code>/usr/local/bin/vitals help</Code> and open a new terminal.</li><li><strong className="text-text-primary">Linux: install directory issue</strong> — confirm <Code>/usr/local/bin/vitals</Code> exists and that the directory is on PATH.</li><li><strong className="text-text-primary">Windows: command not recognized or PATH issue</strong> — test with <Code>.\vitals.exe help</Code> in the extracted folder; make sure the PATH entry is the folder containing the executable, then open a new PowerShell window.</li><li><strong className="text-text-primary">Wrong architecture</strong> — match Intel/x64 to AMD64 and Apple Silicon/ARM-based to ARM64, then download the matching OS archive.</li></ul></Section>
+    <nav aria-label="Next documentation" className="grid gap-3 border-t border-border-strong pt-6 sm:grid-cols-2"><Link href="/docs/quick-start" className="rounded-lg border border-border-strong p-4 transition-colors hover:bg-surface-hover"><span className="text-xs font-medium uppercase tracking-wide text-text-muted">Next</span><span className="mt-1 block font-semibold">Quick Start →</span></Link><Link href="/docs/configuration" className="rounded-lg border border-border-strong p-4 transition-colors hover:bg-surface-hover"><span className="text-xs font-medium uppercase tracking-wide text-text-muted">Learn more</span><span className="mt-1 block font-semibold">Configuration File →</span></Link></nav>
+  </article>;
 }
