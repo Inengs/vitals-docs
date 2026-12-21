@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import DownloadSection from "@/components/DownloadSection";
 
 const features = [
   { icon: "⌘", title: "Binary Checks", text: "Verify required tools are installed and meet version requirements." },
@@ -35,6 +36,8 @@ export default function Home() {
           <p className="mt-5 text-sm text-text-muted">Lightweight. Fast. Developer-focused.</p>
         </div>
       </section>
+
+      <DownloadSection />
 
       <section aria-label="Vitals capabilities" className="mx-auto grid max-w-6xl gap-4 px-5 py-14 sm:grid-cols-2 lg:grid-cols-3 lg:py-20">
         {features.map((feature) => (
